@@ -2,9 +2,14 @@
 
 import argparse
 import json
-import resource
+import sys
 import time
 from pathlib import Path
+
+try:
+    import resource
+except ImportError:
+    resource = None
 
 import pandas as pd
 import torch
@@ -58,7 +63,10 @@ def main():
     metrics["peak_cuda_memory_bytes"] = (
         torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None
     )
-    metrics["peak_process_memory_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    metrics["peak_process_memory_bytes"] = None
+    if resource is not None:
+        peak_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        metrics["peak_process_memory_bytes"] = peak_rss * (1 if sys.platform == "darwin" else 1024)
     history_path = (
         Path(args.history) if args.history else Path("checkpoints") / args.model / "history.json"
     )

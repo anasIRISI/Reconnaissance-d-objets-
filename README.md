@@ -58,6 +58,41 @@ docker compose up --build
 
 L’application utilise les checkpoints locaux et affiche les cinq meilleures classes; Grad-CAM est disponible via `src.explainability.gradcam` pour les analyses notebook. Les images inconnues des 100 classes restent susceptibles d’obtenir un score de confiance élevé.
 
+## Interface de reconnaissance
+
+Depuis la racine du projet, lancez l'application avec l'environnement virtuel :
+
+```cmd
+.venv\Scripts\python.exe -m streamlit run app\streamlit_app.py
+```
+
+Ouvrez `http://localhost:8501`. Choisissez un modèle entraîné dans la barre latérale,
+puis une image COIL-100 (objet et angle) ou un fichier PNG/JPEG à importer. Cliquez sur
+« Reconnaître l’objet » pour afficher la classe, sa confiance et les cinq meilleures
+prédictions. Le bouton Grad-CAM affiche les zones contribuant à la classe prédite.
+L'onglet « Entraînement » présente les courbes et les scores de validation de l'historique
+local. Chaque modèle nécessite son fichier `checkpoints/<architecture>/best.pt` ; les
+modèles absents sont signalés et ne peuvent pas être utilisés pour la reconnaissance.
+
+## Tester depuis le terminal
+
+Depuis la racine du projet, avec l'environnement virtuel activé :
+
+```bash
+python -m pytest -q
+python -m scripts.predict --model custom_cnn --image data/raw/coil-100/obj16__30.png
+python -m scripts.evaluate --model custom_cnn --checkpoint checkpoints/custom_cnn/best.pt
+```
+
+Les tests automatiques ne nécessitent ni dataset ni modèle entraîné. La prédiction exige une
+image et le fichier `checkpoints/<architecture>/best.pt`, ou un autre checkpoint passé avec
+`--checkpoint`. Le résultat JSON contient les cinq meilleures classes, numérotées de 1 à 100,
+et leurs scores de confiance entre 0 et 1. Adaptez le chemin de l'image à votre dataset local.
+L'évaluation globale exige aussi les images et `data/splits/test.csv`, généré par
+`python -m scripts.prepare_dataset` après téléchargement du dataset. Elle écrit les métriques
+dans `reports/metrics/`. Sur Windows, la mesure du pic mémoire du processus est indisponible
+et enregistrée comme `null`.
+
 ## Entraîner gratuitement sur Google Colab
 
 Un notebook Colab et une archive qui contient le code ainsi que le dataset sont prêts : `notebooks/07_cloud_training_colab.ipynb` et `coil100_cloud_bundle.zip` (environ 125 MiB). Téléverse l’archive dans `Mon Drive/coil100/`, puis ouvre le notebook dans Colab, choisis un accélérateur GPU et exécute les cellules. Les checkpoints sont écrits dans Drive et le notebook reprend depuis le dernier checkpoint après une interruption. Pour regénérer l’archive :

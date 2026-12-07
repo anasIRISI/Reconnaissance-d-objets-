@@ -2,7 +2,7 @@
   "accuracy": 0.9975,
   "precision_macro": 0.9976923076923078,
   "recall_macro": 0.9975,
-  "f1_macro": 0.9974956521739131,
+  "f1_macro": 0.9974561264822135,
   "top1_accuracy": 0.9975,
   "top5_accuracy": 1.0,
   "confusion_matrix": [
@@ -3715,7 +3715,7 @@
       0,
       0,
       0,
-      11,
+      12,
       0,
       0,
       0,
@@ -3744,7 +3744,7 @@
       0,
       0,
       0,
-      1,
+      0,
       0,
       0,
       0,
@@ -5157,7 +5157,7 @@
       0,
       0,
       0,
-      11,
+      10,
       0,
       0,
       0,
@@ -5186,7 +5186,7 @@
       0,
       0,
       0,
-      0,
+      1,
       0,
       0,
       0,
@@ -10426,8 +10426,8 @@
     },
     "36": {
       "precision": 1.0,
-      "recall": 0.9166666666666666,
-      "f1-score": 0.9565217391304348,
+      "recall": 1.0,
+      "f1-score": 1.0,
       "support": 12.0
     },
     "37": {
@@ -10510,8 +10510,8 @@
     },
     "50": {
       "precision": 1.0,
-      "recall": 0.9166666666666666,
-      "f1-score": 0.9565217391304348,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
       "support": 12.0
     },
     "51": {
@@ -10599,9 +10599,9 @@
       "support": 12.0
     },
     "65": {
-      "precision": 0.9230769230769231,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1-score": 0.96,
+      "f1-score": 1.0,
       "support": 12.0
     },
     "66": {
@@ -10683,9 +10683,9 @@
       "support": 12.0
     },
     "79": {
-      "precision": 1.0,
+      "precision": 0.9230769230769231,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.96,
       "support": 12.0
     },
     "80": {
@@ -10812,13 +10812,13 @@
     "macro avg": {
       "precision": 0.9976923076923078,
       "recall": 0.9975,
-      "f1-score": 0.9974956521739131,
+      "f1-score": 0.9974561264822135,
       "support": 1200.0
     },
     "weighted avg": {
       "precision": 0.9976923076923078,
       "recall": 0.9975,
-      "f1-score": 0.9974956521739131,
+      "f1-score": 0.9974561264822133,
       "support": 1200.0
     }
   },
@@ -10826,22 +10826,22 @@
     "0": 1.0,
     "30": 1.0,
     "60": 1.0,
-    "90": 0.98,
+    "90": 0.99,
     "120": 1.0,
     "150": 1.0,
     "180": 1.0,
     "210": 1.0,
     "240": 1.0,
-    "270": 0.99,
+    "270": 0.98,
     "300": 1.0,
     "330": 1.0
   },
   "parameters": 414596,
-  "checkpoint_size_bytes": 1670133,
-  "inference_seconds_total": 20.669213217002834,
-  "inference_ms_per_image": 17.224344347502363,
+  "checkpoint_size_bytes": 1669813,
+  "inference_seconds_total": 10.67050989998097,
+  "inference_ms_per_image": 8.892091583317475,
   "peak_cuda_memory_bytes": null,
-  "peak_process_memory_bytes": 822525952,
-  "history_path": "outputs/checkpoints/custom_cnn/history.json",
-  "training_time_seconds": 426.96070040899974
+  "peak_process_memory_bytes": null,
+  "history_path": "checkpoints\\custom_cnn\\history.json",
+  "training_time_seconds": 3157.171014300009
 }
